@@ -1,0 +1,153 @@
+:root {
+    --bg: #1a1a2e;
+    --win-bg: #f1f2f6;
+    --taskbar: rgba(0, 0, 0, 0.85);
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--bg);
+    height: 100vh;
+    overflow: hidden;
+    color: white;
+}
+
+#desktop {
+    height: calc(100vh - 45px);
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 90px);
+    grid-template-rows: repeat(auto-fill, 100px);
+    gap: 15px;
+    align-content: flex-start;
+}
+
+.icon {
+    width: 85px;
+    text-align: center;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.icon:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.icon i {
+    font-size: 40px;
+    display: block;
+    margin-bottom: 5px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+.icon span {
+    font-size: 11px;
+    text-shadow: 1px 1px 2px black;
+    word-break: break-all;
+}
+
+.window {
+    position: absolute;
+    top: 60px;
+    left: 60px;
+    width: 700px;
+    height: 450px;
+    background: var(--win-bg);
+    color: #333;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    display: none;
+    flex-direction: column;
+    z-index: 100;
+    resize: both;
+    overflow: hidden;
+}
+
+.win-header {
+    background: #dfe4ea;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: move;
+}
+
+.win-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#taskbar {
+    height: 45px;
+    background: var(--taskbar);
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    gap: 10px;
+    z-index: 9999;
+}
+
+.task-btn {
+    background: #2f3542;
+    border: none;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#login-screen {
+    position: fixed;
+    inset: 0;
+    background: #1a1a2e;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-box {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    color: #333;
+    width: 300px;
+    text-align: center;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+#terminal-container {
+    width: 100%;
+    height: 100%;
+    background: #000;
+}
+
+#editor-text {
+    flex: 1;
+    border: none;
+    padding: 10px;
+    font-family: monospace;
+    font-size: 14px;
+    outline: none;
+}
+
+#context-menu div:hover {
+    background: #3498db;
+    color: white;
+}
+
+
